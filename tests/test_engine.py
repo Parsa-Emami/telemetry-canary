@@ -26,6 +26,19 @@ class EngineTests(unittest.TestCase):
         codes = {item["code"] for item in evaluate(json.loads(fixture.read_text()), fixture)}
         self.assertIn("synthetic_canary_observed", codes)
 
+    def test_nested_attributes_report_each_marker_once_in_configured_order(self):
+        data = {"canaries": ["tc-test-001", "tc-test-002"],
+                "logs": [{"tc-test-002": ["tc-test-001", {"detail": "tc-test-001"}]}],
+                "traces": [{"span": {"name": "tc-test-002"}}]}
+        findings = evaluate(data, None)
+        self.assertEqual([(f["signal"], f["record"], f["canary"]) for f in findings],
+                         [("logs", 0, 0), ("logs", 0, 1), ("traces", 0, 1)])
+        self.assertNotIn("tc-test-", json.dumps(findings))
+
+    def test_non_string_marker_is_a_validation_error(self):
+        with self.assertRaises(ValueError):
+            evaluate({"canaries": [None], "logs": [], "traces": []}, None)
+
 
 class CliTests(unittest.TestCase):
     def test_reports_pass(self):
@@ -48,3 +61,15 @@ class CliTests(unittest.TestCase):
             result = cli(fixture)
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertEqual(json.loads(result.stdout), {"status": "invalid_input", "findings": []})
+
+    def test_non_json_numbers_never_produce_a_pass_or_echo_telemetry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "signals.json"
+            for value in ("NaN", "Infinity", "-Infinity"):
+                with self.subTest(value=value):
+                    path.write_text('{"canaries":["tc-test-001"],"logs":[{"PRIVATE":' + value
+                                    + '}],"traces":[]}')
+                    result = cli(path)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(json.loads(result.stdout), {"status": "invalid_input", "findings": []})
+                    self.assertEqual(result.stderr, "")
