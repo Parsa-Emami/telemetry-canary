@@ -1,0 +1,16 @@
+{
+  "resourceLogs": [{
+    "resource": {"attributes": [{"key": "service.name", "value": {"stringValue": "synthetic-shop"}}]},
+    "scopeLogs": [{
+      "scope": {"name": "synthetic-logger"},
+      "logRecords": [
+        {"body": {"stringValue": "filtered"}},
+        {"attributes": [{"key": "synthetic.detail", "value": {
+          "kvlistValue": {"values": [{"key": "nested", "value": {
+            "arrayValue": {"values": [{"stringValue": "tc-test-log"}]}
+          }}]}
+        }}]}
+      ]
+    }]
+  }]
+}

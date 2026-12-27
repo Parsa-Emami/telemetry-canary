@@ -1,0 +1,16 @@
+{
+  "resourceSpans": [{
+    "scopeSpans": [{
+      "scope": {"name": "synthetic-tracer"},
+      "spans": [{
+        "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spanId": "bbbbbbbbbbbbbbbb",
+        "name": "synthetic.checkout",
+        "events": [{
+          "name": "synthetic.step",
+          "attributes": [{"key": "synthetic.label", "value": {"stringValue": "tc-test-trace"}}]
+        }]
+      }]
+    }]
+  }]
+}
