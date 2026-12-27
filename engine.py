@@ -17,7 +17,8 @@ def evaluate(data, fixture_path):
     markers = data["canaries"]
     if not isinstance(markers, list) or not markers:
         raise ValueError("at least one synthetic canary is required")
-    if any(not re.fullmatch(r"tc-test-[a-z0-9]{3,32}", marker) for marker in markers):
+    if any(not isinstance(marker, str) or not re.fullmatch(r"tc-test-[a-z0-9]{3,32}", marker)
+           for marker in markers):
         raise ValueError("canaries must use the synthetic tc-test- prefix")
     findings = []
     for signal in ("logs", "traces"):

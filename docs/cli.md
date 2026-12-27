@@ -10,4 +10,6 @@ Run `python3 check.py <fixture.json>` from the repository or pass the absolute p
 
 The output contains a `findings` array. The negative fixture demonstrates `synthetic_canary_observed`.
 
+The input must be JSON. Bare `NaN`, `Infinity` and `-Infinity` tokens are invalid, even inside nested attributes. Quoted strings are still scanned. Reports identify matches by signal, record and marker position without returning the original values.
+
 Run `python3 scripts/benchmark.py` for 100 measured evaluator invocations against the checked-in negative fixture after one warm-up. Results are machine-specific. See R12 before comparing performance across systems.

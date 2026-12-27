@@ -14,6 +14,10 @@ def unique_object(items):
     return result
 
 
+def reject_constant(_):
+    raise ValueError("expected a JSON number")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Check exported logs and traces for synthetic privacy canaries.")
     parser.add_argument("fixture", type=Path)
@@ -22,7 +26,7 @@ def main():
         if options.fixture.stat().st_size > 2 * 1024 * 1024:
             raise ValueError("fixture exceeds size limit")
         data = json.loads(options.fixture.read_text(encoding="utf-8"),
-                          object_pairs_hook=unique_object)
+                          object_pairs_hook=unique_object, parse_constant=reject_constant)
         if not isinstance(data, dict):
             raise ValueError("fixture must be a JSON object")
         findings = evaluate(data, options.fixture)
