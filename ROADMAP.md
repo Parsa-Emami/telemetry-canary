@@ -16,7 +16,7 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 | R04 | Product specification | Draft | Define the MVP input, output, acceptance fixtures, compatibility and exit behavior. |
 | R05 | Architecture | Draft | Review trust boundaries, isolation and failure behavior. Record decisions as ADRs. |
 | R06 | Proof of concept | Implemented | Run the local CLI against passing, failing and invalid fixtures. |
-| R07 | Core engine | Planned | Send labeled synthetic signals through a local OpenTelemetry Collector. Cover nested attributes and separate log and trace sinks. Retain finding counts and marker positions only and test that fixture values never enter reports. |
+| R07 | Core engine | Partial | [Offline synthetic sink files](docs/cli.md#synthetic-otlp-json-files) and [tests](tests/test_otlp.py) cover nested data, separate log and trace exports and position-only findings. Still required is a local OpenTelemetry Collector run with labeled synthetic inputs and verified sink outputs. |
 | R08 | CLI / API | Partial | Version the fixture and output contracts. Add upgrade and invalid-input coverage. |
 | R09 | Web workspace | Planned | Ship a local UI only if pilot feedback shows that it improves the evidence triage workflow. |
 | R10 | Integrations | Planned | Add a local adapter around one reference tool with reproducible fixtures and no mandatory paid credentials. |
@@ -33,7 +33,7 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 
 | Priority | Requirement | Evidence and remaining work |
 | --- | --- | --- |
-| P0 | Working software | R06 CLI present; R07 MVP planned |
+| P0 | Working software | R06 CLI and offline R07 file checks implemented. Collector proof pending. |
 | P0 | OSI license | LICENSE |
 | P0 | Free core and local operation | Standard-library runtime; RULES.md |
 | P0 | Installation and English README | README.md |

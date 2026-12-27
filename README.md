@@ -21,7 +21,15 @@ python3 check.py examples/finding.json
 python3 -m unittest discover -s tests -v
 ```
 
-The second command deliberately exits with status 1 and reports `synthetic_canary_observed`.
+The finding fixture deliberately exits with status 1 and reports `synthetic_canary_observed`.
+
+## Separate synthetic sinks
+
+```sh
+python3 check.py examples/otlp/canaries.json --otlp-logs examples/otlp/logs.json --otlp-traces examples/otlp/traces.json
+```
+
+The [offline OTLP JSON example](docs/cli.md#synthetic-otlp-json-files) deliberately returns exit 1 with one log finding and one trace finding. Only numeric positions, signal names, fixed status codes and counts appear in the report. These files are hand-written synthetic examples. A live Collector run remains open.
 
 - [CLI contract and examples](docs/cli.md)
 - [Architecture](docs/architecture.md) and [threat model](docs/threat-model.md)
